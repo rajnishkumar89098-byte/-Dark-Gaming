@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK GAMING</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#090910;color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px 6%;
+  background:#11111c;border-bottom:1px solid #29213c;
+}
+.logo{font-size:24px;font-weight:bold;color:#b58aff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{
+  text-align:center;padding:65px 15px 45px;
+  background:radial-gradient(ellipse at top,#38205f,#090910 70%);
+}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero h1 span{color:#b58aff}
+.hero p{color:#bbb;margin-bottom:25px}
+.search{
+  width:90%;max-width:450px;padding:14px;
+  border-radius:10px;border:1px solid #7146a8;
+  background:#171421;color:white;font-size:16px;
+}
+main{padding:30px 6%}
+h2{margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{
+  background:#191526;color:white;border:1px solid #49326a;
+  padding:10px 16px;border-radius:20px;cursor:pointer;
+}
+.categories button.active{background:#844bd1}
+.games{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:18px;
+}
+.card{
+  background:#151421;border:1px solid #302343;
+  border-radius:14px;overflow:hidden;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#a56aff}
+.art{
+  height:115px;display:grid;place-items:center;
+  font-size:48px;background:linear-gradient(135deg,#30204e,#151421);
+}
+.info{padding:14px}
+.info h3{font-size:16px;margin-bottom:7px}
+.info p{font-size:12px;color:#aaa;margin-bottom:13px}
+.play{
+  width:100%;padding:10px;border:0;border-radius:8px;
+  background:#9255df;color:white;font-weight:bold;
+  cursor:pointer;
+}
+.empty{color:#aaa;display:none;padding:20px 0}
+footer{text-align:center;color:#888;padding:30px 10px;margin-top:40px;border-top:1px solid #29213c}
+@media(max-width:500px){
+ .hero h1{font-size:34px}
+ nav a{font-size:12px;margin-left:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DARK GAMING</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>PLAY <span>WITHOUT LIMITS</span></h1>
+  <p>Discover games. Challenge yourself. Have fun.</p>
+  <input class="search" id="search"
+    placeholder="Search your favourite game...">
+</section>
+
+<main id="games">
+  <h2>Explore Games 🎮</h2>
+
+  <div class="categories">
+    <button class="active" data-cat="All">All</button>
+    <button data-cat="Action">Action</button>
+    <button data-cat="Puzzle">Puzzle</button>
+    <button data-cat="Arcade">Arcade</button>
+  </div>
+
+  <div class="games" id="gameList">
+    <div class="card" data-name="Coming Soon" data-cat="Action">
+      <div class="art">⚔️</div>
+      <div class="info">
+        <h3>Action Game</h3>
+        <p>Action • Coming soon</p>
+        <button class="play" onclick="alert('Game coming soon!')">Coming Soon</button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Puzzle Challenge" data-cat="Puzzle">
+      <div class="art">🧩</div>
+      <div class="info">
+        <h3>Puzzle Challenge</h3>
+        <p>Puzzle • Coming soon</p>
+        <button class="play" onclick="alert('Game coming soon!')">Coming Soon</button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Arcade Fun" data-cat="Arcade">
+      <div class="art">👾</div>
+      <div class="info">
+        <h3>Arcade Fun</h3>
+        <p>Arcade • Coming soon</p>
+        <button class="play" onclick="alert('Game coming soon!')">Coming Soon</button>
+      </div>
+    </div>
+  </div>
+  <p class="empty" id="empty">No games found.</p>
+</main>
+
+<footer id="about">
+  <p>© 2026 DARK GAMING | All Rights Reserved</p>
+  <p style="margin-top:8px">PLAY • EXPLORE • ENJOY</p>
+</footer>
+
+<script>
+let category="All";
+const cards=document.querySelectorAll(".card");
+const search=document.getElementById("search");
+
+function filterGames(){
+  let query=search.value.toLowerCase();
+  let count=0;
+  cards.forEach(card=>{
+    let matchName=card.dataset.name.toLowerCase().includes(query);
+    let matchCategory=category==="All"||card.dataset.cat===category;
+    card.style.display=matchName&&matchCategory?"block":"none";
+    if(matchName&&matchCategory)count++;
+  });
+  document.getElementById("empty").style.display=count?"none":"block";
+}
+search.addEventListener("input",filterGames);
+document.querySelectorAll(".categories button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelector(".categories .active").classList.remove("active");
+    btn.classList.add("active");
+    category=btn.dataset.cat;
+    filterGames();
+  });
+});
+</script>
+
+</body>
+                                                                               </html>
+                                                                               
