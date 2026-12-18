@@ -310,5 +310,90 @@ showGames();
 
 </script>
 
+<!-- ADMIN LOGIN -->
+<style>
+.admin-login {
+  max-width:380px;
+  margin:40px auto;
+  padding:25px;
+  background:#15151f;
+  border:1px solid #39304f;
+  border-radius:15px;
+  color:white;
+}
+.admin-login h2 {
+  text-align:center;
+  color:#b58aff;
+  margin-bottom:20px;
+}
+.admin-login input {
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  background:#252535;
+  border:1px solid #555;
+  border-radius:8px;
+  color:white;
+}
+.admin-login button {
+  width:100%;
+  padding:13px;
+  margin-top:12px;
+  background:#854bdb;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+#loginMessage {
+  text-align:center;
+  margin-top:15px;
+}
+</style>
+
+<div class="admin-login">
+  <h2>ADMIN LOGIN</h2>
+  <form id="adminForm">
+    <input id="adminEmail" type="email"
+      placeholder="Admin Email" required>
+    <input id="adminPassword" type="password"
+      placeholder="Password" required>
+    <button type="submit">LOGIN</button>
+  </form>
+  <p id="loginMessage"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://aijxblhklbkssosznnit.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sQVjYL6_z9jIG31Goto8NQ_RoXeSh4D";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("adminForm").addEventListener(
+  "submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("adminEmail").value;
+    const password = document.getElementById("adminPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Checking login...";
+
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    message.textContent = error
+      ? "Login failed. Check your details."
+      : "Login successful!";
+  }
+);
+</script>
+ 
 </body>
 </html>
